@@ -26,6 +26,7 @@ resource "aws_autoscaling_group" "main" {
   max_size            = var.max_size
   min_size            = var.min_size
   desired_capacity    = var.min_size
+  target_group_arns   = [var.target_group_arn]
 
   launch_template {
     id      = aws_launch_template.main.id
@@ -37,9 +38,8 @@ resource "aws_autoscaling_group" "main" {
     value               = "${var.name}-asg-instance"
     propagate_at_launch = true
   }
+
+  wait_for_capacity_timeout = 0
 }
 
-resource "aws_autoscaling_attachment" "main" {
-  autoscaling_group_name = aws_autoscaling_group.main.id
-  lb_target_group_arn    = var.target_group_arn
-}
+
