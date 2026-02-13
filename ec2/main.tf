@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
     bucket         = "terraform-state-agvq0"
-    key            = "student_14_14/ec2.tfstate"
+    key            = "student_14_20/ec2.tfstate"
     region         = "eu-west-3"
     encrypt        = true
   }
@@ -15,23 +15,23 @@ provider "aws" {
 data "aws_subnet" "private" {
   filter {
     name   = "tag:Name"
-    values = ["student_14_14_Private"]
+    values = ["student_14_20_Private"]
   }
 }
 
 data "aws_security_group" "internal" {
   filter {
     name   = "group-name"
-    values = ["student_14_14_internal"]
+    values = ["student_14_20_internal"]
   }
 }
 
 data "aws_lb_target_group" "nginx" {
-  name = "student-14-14-nginx-tg"
+  name = "student-14-20-nginx-tg"
 }
 
 data "aws_lb_target_group" "tomcat" {
-  name = "student-14-14-tomcat-tg"
+  name = "student-14-20-tomcat-tg"
 }
 
 # AMIs
@@ -69,7 +69,7 @@ data "aws_ami" "tomcat" {
 module "nginx_asg" {
   source = "./modules/asg"
 
-  name               = "student-14-14-nginx"
+  name               = "student-14-20-nginx"
   ami_id             = data.aws_ami.nginx.id
   instance_type      = "t3.micro"
   min_size           = 2
@@ -82,7 +82,7 @@ module "nginx_asg" {
 module "tomcat_asg" {
   source = "./modules/asg"
 
-  name               = "student-14-14-tomcat"
+  name               = "student-14-20-tomcat"
   ami_id             = data.aws_ami.tomcat.id
   instance_type      = "t3.micro"
   min_size           = 2

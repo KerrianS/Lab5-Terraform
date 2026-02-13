@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
     bucket         = "terraform-state-agvq0"
-    key            = "student_14_14/network.tfstate"
+    key            = "student_14_20/network.tfstate"
     region         = "eu-west-3"
     encrypt        = true
   }
@@ -29,7 +29,7 @@ resource "aws_subnet" "private" {
   availability_zone = data.aws_availability_zones.available.names[0]
 
   tags = {
-    Name = "student_14_14_Private"
+    Name = "student_14_20_Private"
   }
 }
 
@@ -39,7 +39,7 @@ resource "aws_subnet" "public_a" {
   availability_zone = data.aws_availability_zones.available.names[0]
 
   tags = {
-    Name = "student_14_14_Public_a"
+    Name = "student_14_20_Public_a"
   }
 }
 
@@ -49,13 +49,13 @@ resource "aws_subnet" "public_b" {
   availability_zone = data.aws_availability_zones.available.names[1]
 
   tags = {
-    Name = "student_14_14_Public_b"
+    Name = "student_14_20_Public_b"
   }
 }
 
 # Security Groups
 resource "aws_security_group" "public" {
-  name        = "student_14_14_public"
+  name        = "student_14_20_public"
   description = "Allow HTTP/HTTPS from internet"
   vpc_id      = data.aws_vpc.lab5.id
 
@@ -82,7 +82,7 @@ resource "aws_security_group" "public" {
 }
 
 resource "aws_security_group" "internal" {
-  name        = "student_14_14_internal"
+  name        = "student_14_20_internal"
   description = "Allow HTTP/HTTPS from public SG"
   vpc_id      = data.aws_vpc.lab5.id
 

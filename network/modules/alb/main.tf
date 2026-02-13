@@ -1,17 +1,17 @@
 resource "aws_lb" "main" {
-  name               = "student-14-14-alb"
+  name               = "student-14-20-alb"
   internal           = false
   load_balancer_type = "application"
   security_groups    = var.security_group_ids
   subnets            = var.subnet_ids
 
   tags = {
-    Name = "student-14-14-alb"
+    Name = "student-14-20-alb"
   }
 }
 
 resource "aws_lb_target_group" "nginx" {
-  name     = "student-14-14-nginx-tg"
+  name     = "student-14-20-nginx-tg"
   port     = 80
   protocol = "HTTP"
   vpc_id   = var.vpc_id
@@ -24,7 +24,7 @@ resource "aws_lb_target_group" "nginx" {
 }
 
 resource "aws_lb_target_group" "tomcat" {
-  name     = "student-14-14-tomcat-tg"
+  name     = "student-14-20-tomcat-tg"
   port     = 8080
   protocol = "HTTP"
   vpc_id   = var.vpc_id
